@@ -133,25 +133,17 @@ Para instalar estas dos herramientas debemos visitar las páginas de descargas d
 
         setenforce Permissive
 
-        mysql -uroot -e 'CREATE DATABASE wordpress;'
-        mysql -uroot -e "GRANT ALL PRIVILEGES ON wordpress.* TO wordpress@localhost IDENTIFIED BY 'password';"
-
         curl -O https://raw.githubusercontent.com/wp-cli/builds/gh-pages/phar/wp-cli.phar
         chmod +x wp-cli.phar
         sudo mv wp-cli.phar /usr/local/bin/wp
-      SHELL
 
-      config.vm.provision "shell", privileged: false, inline: <<-SHELL
-        cd /var/www/html/wordcamp-bogota.test
-        wp core download
-        wp config create --dbname=wordpress --dbuser=wordpress --dbpass=password
-        wp core install --url=http://192.168.25.4/ --title="WordCamp Bogotá 2018" --admin_user=admin --admin_password=password --admin_email=admin@localhost.test
+        curl -JLO http://wordpress.org/latest.tar.gz
       SHELL
     end
     ```
 1. Crea un archivo `wordpress.conf` dentro de `wordcamp-bogota-2018` con el siguiente contenido:
 
-   ```nginx
+    ```nginx
     server {
         listen 80 default_server;
         server_name wordcamp-bogota.test;
@@ -174,7 +166,7 @@ Para instalar estas dos herramientas debemos visitar las páginas de descargas d
             include fastcgi_params;
         }
     }
-   ```
+    ```
 1. Abrir una terminal o línea de comandos (Cmd, PowerShell, etc) y ejecutar:
 
     ```bash
